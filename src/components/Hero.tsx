@@ -63,7 +63,7 @@ export function Hero({ revealCompleted }: HeroProps) {
       />
 
       <div ref={contentRef} className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <div className="hero-stagger inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-surface/75 backdrop-blur-md px-3.5 sm:px-4 py-2 mb-6 sm:mb-8">
             <span className="h-2 w-2 shrink-0 rounded-full bg-accent animate-pulse" />
             <span className="font-mono text-[10px] sm:text-[11px] leading-snug tracking-[0.14em] sm:tracking-[0.2em] uppercase text-ice/90">
@@ -71,7 +71,7 @@ export function Hero({ revealCompleted }: HeroProps) {
             </span>
           </div>
 
-          <h1 className="hero-stagger font-display text-[clamp(1.7rem,7.2vw,4.25rem)] font-extrabold tracking-[-0.03em] leading-[1.1] sm:leading-[1.04] break-words text-ice">
+          <h1 className="hero-stagger font-display text-[clamp(1.5rem,6.6vw,3.75rem)] font-extrabold tracking-[-0.03em] leading-[1.08] sm:leading-[1.04] text-ice">
             Transformando <span className="text-accent">Ideias</span> em Experiências Digitais{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-amber-300 to-sky-300">
               Impactantes
