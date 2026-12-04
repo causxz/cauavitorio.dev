@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { Loader2, Mail, MapPin, MessageCircle, Send } from 'lucide-react'
+import { Loader2, Mail, MapPin, MessageCircle, Send, ShieldCheck } from 'lucide-react'
 import { CONTACT } from '../data/portfolio'
+import { LEGAL_METADATA, type LegalDocType } from '../data/legal'
 
 function SocialIcon({ name }: { name: string }) {
   if (name === 'LinkedIn') {
@@ -24,15 +25,27 @@ function SocialIcon({ name }: { name: string }) {
   )
 }
 
-export function Contact() {
+interface ContactProps {
+  onOpenLegal: (doc: LegalDocType) => void
+}
+
+export function Contact({ onOpenLegal }: ContactProps) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [consentAccepted, setConsentAccepted] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [feedback, setFeedback] = useState('')
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    if (!consentAccepted) {
+      setStatus('error')
+      setFeedback('Para enviar sua mensagem, confirme o consentimento de tratamento de dados (LGPD).')
+      return
+    }
+
     setStatus('sending')
     setFeedback('')
 
@@ -40,6 +53,9 @@ export function Contact() {
     formData.append('name', name)
     formData.append('email', email)
     formData.append('message', message)
+    formData.append('lgpd_consent', 'Aceito pelo titular no formulário')
+    formData.append('lgpd_consent_timestamp', new Date().toISOString())
+    formData.append('lgpd_policy_version', LEGAL_METADATA.version)
 
     try {
       const response = await fetch(CONTACT.formspreeUrl, {
@@ -56,6 +72,7 @@ export function Contact() {
         setName('')
         setEmail('')
         setMessage('')
+        setConsentAccepted(false)
       } else {
         const data = (await response.json().catch(() => null)) as {
           errors?: Array<{ message: string }>
@@ -220,6 +237,42 @@ export function Contact() {
                 />
               </div>
 
+              <div className="rounded-xl border border-white/12 bg-surface/70 p-4">
+                <label
+                  htmlFor="contact-lgpd-consent"
+                  className="flex items-start gap-3 cursor-pointer"
+                >
+                  <input
+                    id="contact-lgpd-consent"
+                    type="checkbox"
+                    checked={consentAccepted}
+                    onChange={(e) => setConsentAccepted(e.target.checked)}
+                    required
+                    className="mt-1 h-4 w-4 shrink-0 rounded border-white/30 bg-ink accent-accent cursor-pointer"
+                  />
+                  <span className="text-xs sm:text-[13px] leading-relaxed text-muted">
+                    Concordo com a{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('privacy')}
+                      className="text-accent underline underline-offset-2 hover:text-accent-bright cursor-pointer"
+                    >
+                      Política de Privacidade
+                    </button>{' '}
+                    e os{' '}
+                    <button
+                      type="button"
+                      onClick={() => onOpenLegal('terms')}
+                      className="text-accent underline underline-offset-2 hover:text-accent-bright cursor-pointer"
+                    >
+                      Termos de Uso
+                    </button>
+                    , autorizando o tratamento dos meus dados pessoais (nome, e-mail e mensagem)
+                    exclusivamente para retorno deste contato, conforme a LGPD.
+                  </span>
+                </label>
+              </div>
+
               <button
                 type="submit"
                 disabled={status === 'sending'}
@@ -237,6 +290,14 @@ export function Contact() {
                   </>
                 )}
               </button>
+
+              <p className="flex items-center gap-2 text-xs text-muted/85">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-accent" />
+                <span>
+                  Seus dados são usados apenas para responder à sua solicitação e você pode
+                  solicitar a exclusão a qualquer momento.
+                </span>
+              </p>
 
               {status !== 'idle' && status !== 'sending' && feedback && (
                 <div

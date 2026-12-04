@@ -1,46 +1,80 @@
 import { CONTACT } from '../data/portfolio'
+import type { LegalDocType } from '../data/legal'
 
-export function Footer() {
+interface FooterProps {
+  onOpenLegal: (doc: LegalDocType) => void
+  onOpenConsent: () => void
+}
+
+export function Footer({ onOpenLegal, onOpenConsent }: FooterProps) {
   return (
     <footer className="relative bg-ink border-t border-white/10 py-14">
-      <div className="mx-auto max-w-6xl px-6 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-        <div className="flex items-center gap-3.5">
-          <div className="h-12 w-12 rounded-full bg-gradient-to-br from-white via-ice to-accent p-0.5 overflow-hidden">
-            <img
-              src="/images/logomarca.png"
-              alt="Logo Cauã Vitório"
-              className="h-full w-full rounded-full object-contain bg-ink"
-            />
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+          <div className="flex items-center gap-3.5">
+            <div className="h-12 w-12 rounded-full bg-gradient-to-br from-white via-ice to-accent p-0.5 overflow-hidden">
+              <img
+                src="/images/logomarca.png"
+                alt="Logo Cauã Vitório"
+                className="h-full w-full rounded-full object-contain bg-ink"
+              />
+            </div>
+            <div>
+              <p className="font-display text-lg font-bold text-ice">Cauã Vitório</p>
+              <p className="text-sm text-muted">
+                Vamos criar algo incrível juntos?{' '}
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="text-accent hover:underline font-medium"
+                >
+                  {CONTACT.email}
+                </a>
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="font-display text-lg font-bold text-ice">Cauã Vitório</p>
-            <p className="text-sm text-muted">
-              Vamos criar algo incrível juntos?{' '}
-              <a
-                href={`mailto:${CONTACT.email}`}
-                className="text-accent hover:underline font-medium"
-              >
-                {CONTACT.email}
-              </a>
-            </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-muted">
+            <a href="#servicos" className="hover:text-ice transition-colors">
+              Serviços
+            </a>
+            <a href="#projetos" className="hover:text-ice transition-colors">
+              Projetos
+            </a>
+            <a href="#habilidades" className="hover:text-ice transition-colors">
+              Stack
+            </a>
+            <a href="#sobre" className="hover:text-ice transition-colors">
+              Sobre
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs text-muted">
-          <a href="#servicos" className="hover:text-ice transition-colors">
-            Serviços
-          </a>
-          <a href="#projetos" className="hover:text-ice transition-colors">
-            Projetos
-          </a>
-          <a href="#habilidades" className="hover:text-ice transition-colors">
-            Stack
-          </a>
-          <a href="#sobre" className="hover:text-ice transition-colors">
-            Sobre
-          </a>
-          <span className="text-white/20">|</span>
-          <span>&copy; 2026 Cauã Vitório</span>
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
+          <div className="flex flex-wrap items-center justify-center gap-5">
+            <button
+              type="button"
+              onClick={() => onOpenLegal('privacy')}
+              className="hover:text-accent transition-colors cursor-pointer"
+            >
+              Política de Privacidade
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenLegal('terms')}
+              className="hover:text-accent transition-colors cursor-pointer"
+            >
+              Termos de Uso
+            </button>
+            <button
+              type="button"
+              onClick={onOpenConsent}
+              className="hover:text-accent transition-colors cursor-pointer"
+            >
+              Preferências de Privacidade (LGPD)
+            </button>
+          </div>
+
+          <span>&copy; 2026 Cauã Vitório. Todos os direitos reservados.</span>
         </div>
       </div>
     </footer>
